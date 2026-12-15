@@ -1,7 +1,7 @@
 // Node harness: loads the DOM-free parts and stress-tests every generator.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const dir = path.join(__dirname, '..', 'src', 'js');
-const files = ['01-config', '02-util', '03-gen-a', '04-gen-b', '05-gen-c', '06-gen-d', '07-gen-di', '08-charts', '09-bank', '10-engine'];
+const files = fs.readdirSync(dir).filter(f => f.endsWith('.js') && f < '11').map(f => f.replace('.js', '')).sort();
 let src = files.map(f => fs.readFileSync(path.join(dir, f + '.js'), 'utf8')).join('\n');
 src += '\nglobalThis.__x={TOPICS,GEN,DI_KINDS,HB,pickDiff,effLevel,finalize,validRaw,levelOf,buildTest,buildTopic,buildMixed,questionsFor,renderSet,CONFIG,EXAM_BY};';
 const ctx = { console, Math, globalThis: null }; ctx.globalThis = ctx; vm.createContext(ctx);

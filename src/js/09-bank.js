@@ -40,5 +40,3 @@ const HB_RAW = [
   ['bod', 1, 2, 0, 'Simplify: 24 ÷ 4 × 3 − 2 × (8 − 5)', ['10', '12', '14', '9', '6'], 1, ['Bracket: 8 − 5 = 3.', '24 ÷ 4 × 3 = 18; 2 × 3 = 6.', '18 − 6 = 12.'], 'Bracket → ÷× (left to right) → +−.', 12],
   ['simp', 1, 2, 0, 'What is 25% of 25% of 400?', ['10', '20', '25', '50', '100'], 2, ['25% of 400 = 100.', '25% of 100 = 25.'], 'Do 25% = ¼ × ¼ = 1/16.', 25]
 ];
-const HB = HB_RAW.map((r, i) => ({ topic: r[0], lo: r[1], hi: r[2], d: r[3], q: r[4], o: r[5], a: r[6], s: r[7], t: r[8], v: r[9], hid: 'h' + i }));
-const HB_BY = {}; HB.forEach(h => (HB_BY[h.topic] = HB_BY[h.topic] || []).push(h));
